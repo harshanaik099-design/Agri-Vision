@@ -337,28 +337,8 @@ def build_pdf_report(
 # --- Streamlit UI ---
 st.set_page_config(page_title="AgriVision AI", page_icon="🌿", layout="wide")
 
-# 3. AI Disease Diagnosis
 
-crop_hint = "Unknown plant"
-GROQ_MODEL = "qwen/qwen3.8-27b"
-
-st.subheader("3. AI Plant Disease Diagnosis & Treatment Plan")
-
-if st.button("Analyze Disease with AgriVision AI"):
-
-    with st.spinner("Analyzing leaf image with Groq Vision..."):
-
-        try:
-            st.session_state["diagnosis"] = diagnose_plant_disease(
-                image,
-                metrics,
-                crop_hint,
-                GROQ_API_KEY,
-                GROQ_MODEL
-            )
-
-        except Exception as e:
-            st.error(f"AI analysis failed: {e}")
+            
 st.title("🌿 AgriVision AI: Intelligent Plant Disease Detection & Analysis System")
 st.write(
     "Upload a JPG or PNG photo of a plant leaf (or use the built-in sample) to analyze leaf health metrics, visualize stressed regions, and generate an AI diagnosis & treatment plan."
@@ -424,15 +404,27 @@ if image is not None:
     h4.metric("Estimated Severity", f"{metrics['severity_pct']:.1f}%")
 
     # 3. AI Disease Diagnosis
-    st.subheader("3. AI Plant Disease Diagnosis & Treatment Plan")
-    if st.button("Analyze Disease with AgriVision AI"):
-        with st.spinner("Analyzing leaf image with Groq Vision..."):
-            try:
-                st.session_state["diagnosis"] = diagnose_plant_disease(
-                    image, metrics, crop_hint, api_key_input, model_input
-                )
-            except Exception as e:
-                st.error(f"AI analysis failed: {e}")
+
+crop_hint = "Unknown plant"
+GROQ_MODEL = "qwen/qwen3.8-27b"
+
+st.subheader("3. AI Plant Disease Diagnosis & Treatment Plan")
+
+if st.button("Analyze Disease with AgriVision AI"):
+
+    with st.spinner("Analyzing leaf image with Groq Vision..."):
+
+        try:
+            st.session_state["diagnosis"] = diagnose_plant_disease(
+                image,
+                metrics,
+                crop_hint,
+                GROQ_API_KEY,
+                GROQ_MODEL
+            )
+
+        except Exception as e:
+            st.error(f"AI analysis failed: {e}")
 
     if st.session_state.get("diagnosis"):
         st.markdown(st.session_state["diagnosis"])
