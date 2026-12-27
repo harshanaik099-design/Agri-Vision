@@ -408,26 +408,29 @@ if image is not None:
     h2.metric("Yellowing (Chlorosis)", f"{metrics['yellow_pct']:.1f}%")
     h3.metric("Necrotic / Brown Spots", f"{metrics['brown_pct']:.1f}%")
     h4.metric("Estimated Severity", f"{metrics['severity_pct']:.1f}%")
-
-    # 3. AI Disease Diagnosis
  
-crop_hint = "Unknown plant"
+# 3. AI Disease Diagnosis
 
+crop_hint = "Unknown plant"
 GROQ_MODEL = "qwen/qwen3.8-27b"
 
-    st.subheader("3. AI Plant Disease Diagnosis & Treatment Plan")
-    if st.button("Analyze Disease with AgriVision AI"):
-        with st.spinner("Analyzing leaf image with Groq Vision..."):
-            try:
-               st.session_state["diagnosis"] = diagnose_plant_disease(
-    image,
-    metrics,
-    crop_hint,
-    GROQ_API_KEY,
-    GROQ_MODEL
-)
-            except Exception as e:
-                st.error(f"AI analysis failed: {e}")
+st.subheader("3. AI Plant Disease Diagnosis & Treatment Plan")
+
+if st.button("Analyze Disease with AgriVision AI"):
+
+    with st.spinner("Analyzing leaf image with Groq Vision..."):
+
+        try:
+            st.session_state["diagnosis"] = diagnose_plant_disease(
+                image,
+                metrics,
+                crop_hint,
+                GROQ_API_KEY,
+                GROQ_MODEL
+            )
+
+        except Exception as e:
+            st.error(f"AI analysis failed: {e}")
 
     if st.session_state.get("diagnosis"):
         st.markdown(st.session_state["diagnosis"])
