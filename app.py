@@ -1,3 +1,4 @@
+from PIL import Image, ImageOps
 import streamlit as st
 from groq import Groq
 
@@ -380,31 +381,30 @@ if image is not None:
 
     metrics, highlight_image, grayscale_image = analyze_leaf_pixels(image)
 
-   # 1. Visual Inspection
+  # 1. Visual Inspection
 st.subheader("1. Visual Leaf & Stress Analysis")
+
+# Resize images
+def resize_image(img):
+    if not isinstance(img, Image.Image):
+        img = Image.fromarray(img)
+
+    return ImageOps.contain(img, (180, 180))
+
+small_original = resize_image(image)
+small_highlight = resize_image(highlight_image)
+small_gray = resize_image(grayscale_image)
 
 c1, c2, c3 = st.columns(3)
 
 with c1:
-    st.image(
-        image,
-        caption="Original Image",
-        width=150
-    )
+    st.image(small_original, caption="Original Image")
 
 with c2:
-    st.image(
-        highlight_image,
-        caption="Stress & Lesion Map",
-        width=150
-    )
+    st.image(small_highlight, caption="Stress & Lesion Map")
 
 with c3:
-    st.image(
-        grayscale_image,
-        caption="Grayscale View",
-        width=150
-    )
+    st.image(small_gray, caption="Grayscale View")
 
     # 2. Quantitative Metrics
     st.subheader("2. Pixel & Leaf Health Metrics")
