@@ -1,3 +1,9 @@
+import streamlit as st
+from groq import Groq
+
+GROQ_API_KEY = st.secrets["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"]
+
+client = Groq(api_key=GROQ_API_KEY)
 import base64
 import html
 import io
@@ -337,32 +343,7 @@ def build_pdf_report(
 # --- Streamlit UI ---
 st.set_page_config(page_title="AgriVision AI", page_icon="🌿", layout="wide")
 
-with st.sidebar:
-    st.header("Settings")
-    api_key_input = st.text_input(
-        "Groq API Key",
-        type="password",
-        value=os.environ.get("GROQ_API_KEY", ""),
-        help="Paste your Groq API key here, or set the GROQ_API_KEY environment variable.",
-    )
-    crop_hint = st.text_input(
-        "Crop / Plant Name (Optional)",
-        placeholder="e.g., Tomato, Potato, Rice",
-        help="Leave blank to let AgriVision AI identify the plant automatically.",
-    )
-    model_input = st.text_input(
-        "Groq Vision Model",
-        value=GROQ_VISION_MODEL,
-        help="Check current vision models at https://console.groq.com/docs/models",
-    )
-    st.caption("Find models: https://console.groq.com/docs/models")
-    st.markdown("---")
-    st.markdown(
-        "**Stress Map Legend:**\n"
-        "- 🟩 Green: Healthy leaf tissue\n"
-        "- 🟨 Yellow: Chlorosis / yellowing\n"
-        "- 🟥 Red: Necrotic / brown spots"
-    )
+
 
 st.title("🌿 AgriVision AI: Intelligent Plant Disease Detection & Analysis System")
 st.write(
