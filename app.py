@@ -380,19 +380,31 @@ if image is not None:
 
     metrics, highlight_image, grayscale_image = analyze_leaf_pixels(image)
 
-    # 1. Visual Inspection
-    st.subheader("1. Visual Leaf & Stress Analysis")
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        st.image(image, caption="Original Image", use_container_width=True)
-    with c2:
-        st.image(
-            highlight_image,
-            caption="Stress & Lesion Map (Green=Healthy, Yellow=Chlorosis, Red=Spots)",
-            use_container_width=True,
-        )
-    with c3:
-        st.image(grayscale_image, caption="Grayscale View", use_container_width=True)
+   # 1. Visual Inspection
+st.subheader("1. Visual Leaf & Stress Analysis")
+
+c1, c2, c3 = st.columns(3)
+
+with c1:
+    st.image(
+        image,
+        caption="Original Image",
+        width=150
+    )
+
+with c2:
+    st.image(
+        highlight_image,
+        caption="Stress & Lesion Map",
+        width=150
+    )
+
+with c3:
+    st.image(
+        grayscale_image,
+        caption="Grayscale View",
+        width=150
+    )
 
     # 2. Quantitative Metrics
     st.subheader("2. Pixel & Leaf Health Metrics")
